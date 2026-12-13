@@ -12,8 +12,7 @@ rails new "/tmp/gen/$APP_NAME" --skip-docker --skip-kamal --skip-thruster --skip
 rsync -a --ignore-existing --exclude .git "/tmp/gen/$APP_NAME/" ./
 bundle install
 
-bin/rails generate model Product name:string --skip
-bin/rails generate controller Products index --skip-routes --skip
+bin/rails generate migration CreateProducts name:string
 
 bin/rails db:migrate
 bin/rubocop -A || true
